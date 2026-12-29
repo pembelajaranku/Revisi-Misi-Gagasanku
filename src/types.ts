@@ -1,0 +1,101 @@
+export type ScreenId = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
+
+export type LampStatus = "ok" | "half" | "no";
+
+export type LampKey = "tesis" | "argumen" | "penegasan" | "efektif" | "baku";
+
+export interface TopicExample {
+  tesis: string;
+  argumen1: string;
+  argumen2: string;
+  penegasan: string;
+}
+
+export interface TopicItem {
+  id: string;
+  emoji: string;
+  nama: string;
+  petunjuk: string;
+  accentBg: string;
+  accentBorder: string;
+  example: TopicExample;
+}
+
+export interface NonStandardMatch {
+  wrong: string;
+  correct: string;
+}
+
+export interface LampResult {
+  key: LampKey;
+  index: number;
+  label: string;
+  status: LampStatus;
+  detail: string;
+  saran: string;
+  scaffoldingSteps: string[];
+  contohKalimat: string;
+  kataPerbaikan: NonStandardMatch[];
+}
+
+export interface TranscriptToken {
+  text: string;
+  kind: "normal" | "thesis" | "arg" | "close" | "bad";
+  suggestion?: string;
+}
+
+export interface AssessmentResult {
+  tanggal: string;
+  transkrip: string;
+  jumlahKata: number;
+  durasi: number;
+  lamps: LampResult[];
+  total: number;
+  metCount: number;
+  halfCount: number;
+  prioritas: number;
+  tokens: TranscriptToken[];
+}
+
+export interface AppreciationTier {
+  metCount: number;
+  title: string;
+  subtitle: string;
+  cheerfulMessage: string;
+  imagePath: string | null;
+  imageAlt: string;
+  bannerBg: string;
+  accentColor: string;
+  starsCount: number;
+  hasConfetti: boolean;
+}
+
+export type EfektifRuleKey = "struktur" | "kehematan" | "keparalelan";
+
+export interface EfektifSentenceItem {
+  id: string;
+  text: string;
+  isEffective: boolean;
+  rule: EfektifRuleKey;
+  ruleLabel: string;
+  explanation: string;
+  correction?: string;
+}
+
+export type ArgumentRole = "tesis" | "argumen" | "penegasan";
+
+export interface ArgumentSentenceItem {
+  id: string;
+  text: string;
+  role: ArgumentRole;
+  roleLabel: string;
+  explanation: string;
+}
+
+export interface ArgumentPassage {
+  id: string;
+  topicId: string;
+  title: string;
+  sentences: ArgumentSentenceItem[];
+}
+
